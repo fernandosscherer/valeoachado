@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "node build-vercel.mjs",
+  "outputDirectory": "public",
+  "functions": {"api/achados.js": {"includeFiles": "data/produtos.json"}}
+}

@@ -1,11 +1,13 @@
 # Vale o Achado
 
-Catálogo dos vídeos de @valeoachado.dicas. O exemplo #001 usa o [Reel da Mondial](https://www.instagram.com/valeoachado.dicas/reel/DhI6eQPyMOy/) e aguarda o link de afiliado.
+## Vercel
 
-## Desenvolvimento
+A página é gerada por npm run build a partir do HTML do Worker versionado. A função GET /api/achados usa data/produtos.json, busca q e offset em lotes de 20. Não exige D1 nem token. A versão Vercel não aceita POST. Para alterar layout, edite build.py ou base.html e execute python3 build.py antes do build. Versione também worker/index.js.
 
-Use Python 3 e Node 24. Execute `python3 build.py && node test.mjs && bash scripts/build.sh`. O Worker em dist/server/index.js precisa de um banco Cloudflare D1 vinculado como DB e de MUSE_TOKEN como segredo no servidor. Não inclua chaves no repositório.
+## Atualização pelo Muse
 
-## Publicação
+Após confirmar a publicação, sincronize main e edite somente data/produtos.json. Use o primeiro item como exemplo. Mantenha o número exclusivo e permanente, preço inteiro em centavos, data ISO com fuso, imagem HTTPS do anúncio e URL do vídeo. Preserve o link de afiliado completo. Use null se o link estiver pendente. Rode npm run build e confira o diff antes de commit e push. Confira o deploy e a busca pelo número. Não grave tokens no Git.
 
-Configure o agente para enviar POST /api/achados com Authorization Bearer e o segredo, Content-Type application/json e os campos de test.mjs após confirmar a publicação. Substitua os dados de teste por valores reais. GET /api/achados lista os produtos. O número identifica o cartão. Envie o mesmo vídeo e número 1 com link de afiliado para substituir a prévia. O preço do exemplo é o da legenda em 19/12/2026. A conexão ao Muse depende de configuração externa.
+## Cloudflare
+
+O caminho anterior permanece separado. api.js e test.mjs são do Worker com D1 e MUSE_TOKEN. Os dados do D1 não são sincronizados com o JSON.
