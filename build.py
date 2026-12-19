@@ -13,6 +13,15 @@ article .go{background:#ffc400;line-height:42px;text-align:center;font-size:18px
 .thumb{position:relative;text-align:center}.thumb em{position:absolute;bottom:0;left:0;background:#0b3c49;color:white;padding:2px 5px;font: bold 10px Arial;border-radius:5px}
 #more{border:none;border-radius:10px;padding:13px;width:100%;background:#0b3c49;color:white;cursor:pointer;font-weight:bold}
 @media(max-width:380px){article{grid-template-columns:54px minmax(0,1fr) 38px;gap:6px;padding:8px}article img{width:54px;height:54px}article b{font-size:13px}}
+article{grid-template-columns:66px minmax(0,1fr);row-gap:6px}
+.actions{grid-column:2;display:flex;gap:7px}
+article .actions .action{display:flex;justify-content:center;align-items:center;gap:5px;flex:1;height:38px;border-radius:10px;font:700 14px Arial;white-space:nowrap;border:0;background:#ffc400;color:#072a34}
+article .actions .reel{background:#0b3c49;color:white}
+.actions .action:hover{filter:brightness(.95)}
+article .actions button.action:disabled{background:#f9e6a3;color:#675219;cursor:not-allowed}
+.actions svg{width:16px;height:16px}
+@media(max-width:380px){article{grid-template-columns:54px minmax(0,1fr)}.actions{grid-column:1/-1}}
+@media(min-width:570px){article{grid-template-columns:66px minmax(0,1fr) 114px}.actions{grid-column:3;flex-direction:column;gap:5px}article .actions .action{flex:auto;height:34px}}
 </style><main><input type=search id=q placeholder="Buscar por produto ou número do vídeo" aria-label="Buscar achado">
 <section><h2>Achados dos vídeos</h2><p>Links de afiliado · Posso receber comissão pelas compras. Confira o preço atual no Mercado Livre.</p><div id=list aria-live=polite>Carregando…</div><button id=more hidden>Carregar mais</button></section><nav>''').replace('<details>', '</nav><details>')
 s=s.replace('Instagram</a>', 'Instagram</a>').replace('<a href=', '<a href=')
@@ -34,7 +43,14 @@ el(data,'span',p.descricao)
 const price=el(data,'b',(p.centavos/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+(demo?' Pix':''))
 el(price,'small',' · '+new Date(p.publicado).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',year:'2-digit',month:'2-digit',day:'2-digit'}))
 data.title=p.produto+' · '+p.descricao
-if(demo) data.title+=' · 9,2 de 10 · Super Achado';const go=el(card,'a',p.link?'↗':'▶');go.className='go';go.href=data.href;go.rel=data.rel;go.ariaLabel=(p.link?'Ver no Mercado Livre: ':'Assistir ao Reel: ')+p.produto
+if(demo) data.title+=' · 9,2 de 10 · Super Achado';
+const actions=el(card,'div');actions.className='actions'
+const buy=el(actions,p.link?'a':'button','Comprar');buy.className='action'
+if(p.link){buy.href=p.link;buy.target='_blank';buy.rel='sponsored noopener';buy.ariaLabel='Comprar '+p.produto+' no Mercado Livre'}
+else{buy.disabled=true;buy.title='Comprar · link de afiliado pendente';buy.textContent='Comprar';buy.ariaLabel='Comprar em breve';buy.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>')}
+const insta=new URL(p.video).hostname.endsWith('instagram.com')
+const reel=el(actions,'a',insta?'Ver Reel':'Ver vídeo');reel.className='action reel';reel.href=p.video;reel.target='_blank';reel.rel='noopener';reel.ariaLabel=(insta?'Ver no Instagram: ':'Assistir ao vídeo: ')+p.produto
+if(insta)reel.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r=".6"/></svg>')
 list.append(card)
 }
 async function refresh(reset=true){
