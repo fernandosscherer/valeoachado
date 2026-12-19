@@ -45,12 +45,12 @@ el(price,'small',' · '+new Date(p.publicado).toLocaleDateString('pt-BR',{timeZo
 data.title=p.produto+' · '+p.descricao
 if(demo) data.title+=' · 9,2 de 10 · Super Achado';
 const actions=el(card,'div');actions.className='actions'
-const buy=el(actions,p.link?'a':'button','Comprar');buy.className='action'
-if(p.link){buy.href=p.link;buy.target='_blank';buy.rel='sponsored noopener';buy.ariaLabel='Comprar '+p.produto+' no Mercado Livre'}
-else{buy.disabled=true;buy.title='Comprar · link de afiliado pendente';buy.textContent='Comprar';buy.ariaLabel='Comprar em breve';buy.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>')}
 const insta=new URL(p.video).hostname.endsWith('instagram.com')
 const reel=el(actions,'a',insta?'Ver Reel':'Ver vídeo');reel.className='action reel';reel.href=p.video;reel.target='_blank';reel.rel='noopener';reel.ariaLabel=(insta?'Ver no Instagram: ':'Assistir ao vídeo: ')+p.produto
 if(insta)reel.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r=".6"/></svg>')
+const buy=el(actions,p.link?'a':'button','Comprar');buy.className='action'
+if(p.link){buy.href=p.link;buy.target='_blank';buy.rel='sponsored noopener';buy.ariaLabel='Comprar '+p.produto+' no Mercado Livre'}
+else{buy.disabled=true;buy.title='Comprar · link de afiliado pendente';buy.textContent='Comprar';buy.ariaLabel='Comprar em breve';buy.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>')}
 list.append(card)
 }
 async function refresh(reset=true){
