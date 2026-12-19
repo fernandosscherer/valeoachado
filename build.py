@@ -15,10 +15,10 @@ article .go{background:#ffc400;line-height:42px;text-align:center;font-size:18px
 @media(max-width:380px){article{grid-template-columns:54px minmax(0,1fr) 38px;gap:6px;padding:8px}article img{width:54px;height:54px}article b{font-size:13px}}
 article{grid-template-columns:66px minmax(0,1fr);row-gap:6px}
 .actions{grid-column:2;display:flex;gap:7px}
-article .actions .action{display:flex;justify-content:center;align-items:center;gap:5px;flex:1;height:38px;border-radius:10px;font:700 14px Arial;white-space:nowrap;border:0;background:#ffc400;color:#072a34}
+article .actions .action{display:flex;justify-content:center;align-items:center;gap:5px;flex:1;height:38px;border-radius:10px;font:700 14px Arial;white-space:nowrap;border:0;background:#ffe600;color:#072a34}
 article .actions .reel{background:#0b3c49;color:white}
 .actions .action:hover{filter:brightness(.95)}
-article .actions button.action:disabled{background:#f9e6a3;color:#675219;cursor:not-allowed}
+article .actions button.action:disabled{background:#ffe600;color:#675219;cursor:not-allowed}
 .actions svg{width:16px;height:16px}
 @media(max-width:380px){article{grid-template-columns:54px minmax(0,1fr)}.actions{grid-column:1/-1}}
 @media(min-width:570px){article{grid-template-columns:66px minmax(0,1fr) 114px}.actions{grid-column:3;flex-direction:column;gap:5px}article .actions .action{flex:auto;height:34px}}
