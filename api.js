@@ -22,7 +22,23 @@ return Response.json({numero})
 }
 if(req.method!=='GET')return new Response(null,{status:405})
 await init(db)
-const rows=await db.prepare('SELECT item FROM achados ORDER BY data DESC,numero DESC').all()
-const items=rows.results.map(r=>JSON.parse(r.item)); if(!items.some(i=>i.numero===1||i.video.includes('/DhI6eQPyMOy/')))items.push({numero:1,produto:'Air Fryer Mondial 4 L',descricao:'Para preparar frango crocante em porções para duas ou três pessoas.',centavos:24291,publicado:'2026-12-19T12:00:00Z',video:'https://www.instagram.com/valeoachado.dicas/reel/DhI6eQPyMOy/'});return Response.json(items,{headers:{'Cache-Control':'no-store'}})
+const params=new URL(req.url).searchParams
+const offset=Math.max(0,parseInt(params.get('offset'),10)||0)
+const term=(params.get('q')||'').trim().slice(0,100).replace(/^#0*/,'')
+const demo={numero:1,produto:'Air Fryer Mondial 4 L',descricao:'2–3 pessoas · Foto ilustrativa',centavos:24291,publicado:'2026-12-19T12:00:00Z',video:'https://www.instagram.com/valeoachado.dicas/reel/DhI6eQPyMOy/',imagem:'https://lojawebcontinental.vtexassets.com/arquivos/ids/3043658-160-160?aspect=true&height=160&v=638193281520430000&width=160'}
+const normalize=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+let field="lower(json_extract(item,'$.produto')||' '||json_extract(item,'$.descricao'))"
+for(const c of 'áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ')field="replace("+field+",'"+c+"','"+normalize(c)+"')"
+const search=term?' WHERE instr('+field+',?) OR instr(CAST(numero AS TEXT),?)':''
+const rows=await db.prepare('SELECT item FROM achados'+search+' ORDER BY data DESC,numero DESC LIMIT 21 OFFSET ?').bind(...(term?[normalize(term),term]:[]),offset).all()
+const items=rows.results.map(r=>JSON.parse(r.item))
+if(items.length<=20&&normalize('1 '+demo.produto+' '+demo.descricao).includes(normalize(term))){
+const found=await db.prepare("SELECT numero FROM achados WHERE numero=1 OR item LIKE '%/DhI6eQPyMOy/%' LIMIT 1").all()
+if(!found.results.length)items.push(demo)
+}
+return Response.json(items.slice(0,20),{headers:{'Cache-Control':'no-store','X-More':String(items.length>20)}})
 }}
-function init(db){return db.prepare('CREATE TABLE IF NOT EXISTS achados(numero INTEGER PRIMARY KEY,data TEXT,item TEXT)').run()}
+async function init(db){
+await db.prepare('CREATE TABLE IF NOT EXISTS achados(numero INTEGER PRIMARY KEY,data TEXT,item TEXT)').run()
+await db.prepare('CREATE INDEX IF NOT EXISTS recentes ON achados(data DESC,numero DESC)').run()
+}
