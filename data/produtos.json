@@ -1,52 +1,102 @@
 [
-  {
-    "numero": 1,
-    "produto": "Air Fryer Mondial 4 L",
-    "descricao": "2–3 pessoas · Foto ilustrativa",
-    "centavos": 24291,
-    "publicado": "2026-12-19T12:00:00Z",
-    "video": "https://www.instagram.com/valeoachado.dicas/reel/DhJEH9iSKm9/",
-    "imagem": "https://lojawebcontinental.vtexassets.com/arquivos/ids/3043658-160-160?aspect=true&height=160&v=638193281520430000&width=160",
-    "link": null
-  },
-  {
-    "numero": 2,
-    "produto": "Air Fryer Midea Widemax 4,5 L",
-    "descricao": "3–4 pessoas · Batata rústica",
-    "centavos": 27150,
-    "publicado": "2026-12-19T16:04:00-03:00",
-    "video": "https://www.instagram.com/valeoachado.dicas/reel/DhJCF8-ybLM/",
-    "imagem": "https://http2.mlstatic.com/D_NQ_NP_733418-MLA99504461002_112025-O.webp",
-    "link": null
-  },
-  {
-    "numero": 3,
-    "produto": "Ducha Elétrica KDT 6T 8800W",
-    "descricao": "6 temperaturas · Só 220V",
-    "centavos": 115000,
-    "publicado": "2026-12-19T16:52:00-03:00",
-    "video": "https://www.instagram.com/valeoachado.dicas/reel/DhJHpTKyfKu/",
-    "imagem": "https://http2.mlstatic.com/D_NQ_NP_619238-MLA106648656737_022026-O.webp",
-    "link": "https://meli.la/1WzqzgY"
-  },
-  {
-    "numero": 4,
-    "produto": "Caixa Térmica Termolar 32 L",
-    "descricao": "45 latas · Porta-copos e alça",
-    "centavos": 15890,
-    "publicado": "2026-12-19T18:10:00-03:00",
-    "video": "https://www.instagram.com/valeoachado.dicas/reel/DhJQF1FyGe4/",
-    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_613285-MLA110002873817_042026-F.webp",
-    "link": "https://meli.la/1gMRRv5"
-  },
-  {
-    "numero": 5,
-    "produto": "Creatina Ultra FTW 300 g",
-    "descricao": "Sem sabor · 60 porções",
-    "centavos": 2499,
-    "publicado": "2026-12-19T18:10:00-03:00",
-    "video": "https://www.instagram.com/valeoachado.dicas/reel/DhJQerhyZJF/",
-    "imagem": "https://http2.mlstatic.com/D_Q_NP_982197-MLA99599655222_122025-R.webp",
-    "link": "https://meli.la/2iEp7cc"
-  }
+ {
+  "numero": 1,
+  "produto": "Air Fryer Mondial 4 L",
+  "descricao": "2–3 pessoas · Foto ilustrativa",
+  "centavos": 24291,
+  "publicado": "2026-12-19T12:00:00Z",
+  "video": "https://www.instagram.com/valeoachado.dicas/reel/DhJEH9iSKm9/",
+  "imagem": "https://lojawebcontinental.vtexassets.com/arquivos/ids/3043658-160-160?aspect=true&height=160&v=638193281520430000&width=160",
+  "link": null
+ },
+ {
+  "numero": 2,
+  "produto": "Air Fryer Midea Widemax 4,5 L",
+  "descricao": "3–4 pessoas · Batata rústica",
+  "centavos": 27150,
+  "publicado": "2026-12-19T16:04:00-03:00",
+  "video": "https://www.instagram.com/valeoachado.dicas/reel/DhJCF8-ybLM/",
+  "imagem": "https://http2.mlstatic.com/D_NQ_NP_733418-MLA99504461002_112025-O.webp",
+  "link": null
+ },
+ {
+  "numero": 3,
+  "produto": "Ducha Elétrica KDT 6T 8800W",
+  "descricao": "6 temperaturas · Só 220V",
+  "centavos": 115000,
+  "publicado": "2026-12-19T16:52:00-03:00",
+  "video": "https://www.instagram.com/valeoachado.dicas/reel/DhJHpTKyfKu/",
+  "imagem": "https://http2.mlstatic.com/D_NQ_NP_721271-MLA100008850123_122025-O.webp",
+  "link": "https://meli.la/1WzqzgY"
+ },
+ {
+  "numero": 4,
+  "produto": "Caixa Térmica Termolar 32 L",
+  "descricao": "45 latas · Porta-copos e alça",
+  "centavos": 15890,
+  "publicado": "2026-12-19T18:10:00-03:00",
+  "video": "https://www.instagram.com/valeoachado.dicas/reel/DhJQF1FyGe4/",
+  "imagem": "https://http2.mlstatic.com/D_NQ_NP_749737-MLA99374917562_112025-O.webp",
+  "link": "https://meli.la/1gMRRv5"
+ },
+ {
+  "numero": 5,
+  "produto": "Creatina Ultra FTW 300 g",
+  "descricao": "Sem sabor · 60 porções",
+  "centavos": 2499,
+  "publicado": "2026-12-19T18:10:00-03:00",
+  "video": "https://www.instagram.com/valeoachado.dicas/reel/DhJQerhyZJF/",
+  "imagem": "https://http2.mlstatic.com/D_Q_NP_982197-MLA99599655222_122025-R.webp",
+  "link": "https://meli.la/2iEp7cc"
+ },
+ {
+  "numero": 6,
+  "produto": "Parafusadeira The Black Tools TB-21PX",
+  "descricao": "21V · 2 baterias e maleta",
+  "centavos": 14540,
+  "publicado": "2026-12-20T11:00:00-03:00",
+  "video": "https://youtube.com/shorts/Kkh_VuTX8_s",
+  "imagem": "https://http2.mlstatic.com/D_NQ_NP_840181-MLB111284228857_052026-O-parafusadeira-furadeira-profiss-c-2-baterias-e-acessorios.webp",
+  "link": "https://meli.la/31nAwQA"
+ },
+ {
+  "numero": 7,
+  "produto": "Lavadora Kärcher Compacta 1.500 PSI",
+  "descricao": "1400W · 300 L/h",
+  "centavos": 30900,
+  "publicado": "2026-12-20T15:00:00-03:00",
+  "video": "https://www.youtube.com/shorts/qP6V9sI3uJQ",
+  "imagem": "https://http2.mlstatic.com/D_NQ_NP_681126-MLA115545993062_082026-O.webp",
+  "link": "https://meli.la/1m1k9RP"
+ },
+ {
+  "numero": 8,
+  "produto": "Compressor VERUNTO VER-B15",
+  "descricao": "Recarregável · Tela digital",
+  "centavos": 6499,
+  "publicado": "2026-12-20T19:30:00-03:00",
+  "video": "https://www.youtube.com/shorts/uaHa0W1HLJ8",
+  "imagem": "https://http2.mlstatic.com/D_NQ_NP_671093-MLA120784283732_112026-O.webp",
+  "link": "https://meli.la/2Mo4JGg"
+ },
+ {
+  "numero": 9,
+  "produto": "Kit 10 Potes de Vidro Starhouse 370 ml",
+  "descricao": "Herméticos · 4 travas",
+  "centavos": 6599,
+  "publicado": "2026-12-21T11:00:00-03:00",
+  "video": "https://youtube.com/shorts/U73KCgk8rd0",
+  "imagem": "https://http2.mlstatic.com/D_NQ_NP_801828-MLA115739959462_092026-O.webp",
+  "link": "https://meli.la/1xGPhRJ"
+ },
+ {
+  "numero": 10,
+  "produto": "Cortina Blackout 3,00 × 2,80 m Cinza",
+  "descricao": "Corta-luz · Sem trilho/varão",
+  "centavos": 7599,
+  "publicado": "2026-12-21T15:00:00-03:00",
+  "video": "https://youtube.com/shorts/qtFXLh7pnqU",
+  "imagem": "https://http2.mlstatic.com/D_NQ_NP_693308-MLA96109936595_102025-O.webp",
+  "link": "https://meli.la/1AkNZTy"
+ }
 ]
