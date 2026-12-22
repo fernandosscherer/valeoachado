@@ -1,0 +1,86 @@
+<section id="analytics-preferences" aria-label="Preferências de medição" hidden>
+  <p>O Google Analytics usa cookies para medir visitas. Você pode mudar sua escolha aqui a qualquer momento.</p>
+  <button type="button" id="analytics-allow">Aceitar medição</button>
+  <button type="button" id="analytics-deny">Recusar medição</button>
+  <p id="analytics-status" role="status"></p>
+</section>
+<script>
+(() => {
+  if (location.hostname !== 'valeoachado.vercel.app') return;
+
+  const measurementId = 'G-DSRGQ3XLP0';
+  const preferenceKey = 'valeoachado-analytics';
+  const allow = document.getElementById('analytics-allow');
+  const deny = document.getElementById('analytics-deny');
+  const status = document.getElementById('analytics-status');
+  let preference;
+  let started = false;
+
+  try {
+    preference = localStorage.getItem(preferenceKey);
+  } catch {
+    // The visitor can still choose for this page if storage is unavailable.
+  }
+
+  function startAnalytics() {
+    if (started) return;
+    started = true;
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', measurementId, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+    document.head.append(tag);
+  }
+
+  function renderPreference() {
+    allow.disabled = preference === 'granted';
+    deny.disabled = preference === 'denied';
+    status.textContent = { granted: 'Medição aceita.', denied: 'Medição recusada.' }[preference] || '';
+  }
+
+  function choose(value) {
+    preference = value;
+    try {
+      localStorage.setItem(preferenceKey, value);
+    } catch {
+      // The choice still governs this page.
+    }
+    renderPreference();
+  }
+
+  allow.addEventListener('click', () => {
+    choose('granted');
+    startAnalytics();
+  });
+
+  deny.addEventListener('click', () => {
+    choose('denied');
+    if (!started) return;
+    window['ga-disable-' + measurementId] = true;
+    for (const cookie of ['_ga', '_ga_' + measurementId.slice(2)]) {
+      document.cookie = cookie + '=; Max-Age=0; path=/';
+      document.cookie = cookie + '=; Max-Age=0; path=/; domain=' + location.hostname;
+    }
+    location.reload();
+  });
+
+  document.getElementById('analytics-preferences').hidden = false;
+  renderPreference();
+  if (preference === 'granted') startAnalytics();
+})();
+</script>
