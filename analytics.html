@@ -10,24 +10,24 @@
 
   const measurementId = 'G-DSRGQ3XLP0';
   const preferenceKey = 'valeoachado-analytics';
+  const disableKey = 'ga-disable-' + measurementId;
   const allow = document.getElementById('analytics-allow');
   const deny = document.getElementById('analytics-deny');
   const status = document.getElementById('analytics-status');
   let preference;
   let started = false;
 
-  try {
-    preference = localStorage.getItem(preferenceKey);
-  } catch {
-    // The visitor can still choose for this page if storage is unavailable.
+  function gtag() {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(arguments);
   }
 
   function startAnalytics() {
-    if (started) return;
+    if (started) {
+      if (window[disableKey]) location.reload();
+      return;
+    }
     started = true;
-
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
 
     gtag('consent', 'default', {
       analytics_storage: 'granted',
@@ -53,34 +53,62 @@
     status.textContent = { granted: 'Medição aceita.', denied: 'Medição recusada.' }[preference] || '';
   }
 
-  function choose(value) {
+  function applyPreference(value) {
     preference = value;
+    renderPreference();
+    if (value === 'granted') {
+      startAnalytics();
+    } else if (started) {
+      window[disableKey] = true;
+      for (const cookie of ['_ga', '_ga_' + measurementId.slice(2)]) {
+        document.cookie = cookie + '=; Max-Age=0; path=/';
+        document.cookie = cookie + '=; Max-Age=0; path=/; domain=' + location.hostname;
+      }
+    }
+  }
+
+  function choose(value) {
     try {
       localStorage.setItem(preferenceKey, value);
     } catch {
       // The choice still governs this page.
     }
-    renderPreference();
+    applyPreference(value);
   }
 
-  allow.addEventListener('click', () => {
-    choose('granted');
-    startAnalytics();
-  });
-
-  deny.addEventListener('click', () => {
-    choose('denied');
-    if (!started) return;
-    window['ga-disable-' + measurementId] = true;
-    for (const cookie of ['_ga', '_ga_' + measurementId.slice(2)]) {
-      document.cookie = cookie + '=; Max-Age=0; path=/';
-      document.cookie = cookie + '=; Max-Age=0; path=/; domain=' + location.hostname;
+  function syncPreference() {
+    try {
+      applyPreference(localStorage.getItem(preferenceKey));
+    } catch {
+      // When storage is unavailable, the visitor can still choose on this page.
     }
-    location.reload();
+  }
+
+  function recordAffiliate(event) {
+    if (event.defaultPrevented || !started || preference !== 'granted' ||
+        window[disableKey] || (event.type === 'auxclick' && event.button !== 1)) return;
+    const link = event.target.closest('a[data-affiliate]');
+    if (!link) return;
+    gtag('event', 'affiliate_click', {
+      product_id: link.closest('[data-product-id]').dataset.productId,
+      link_position: link.dataset.affiliate
+    });
+  }
+
+  allow.addEventListener('click', () => choose('granted'));
+  deny.addEventListener('click', () => choose('denied'));
+  window.addEventListener('storage', event => {
+    if (event.storageArea === localStorage && (event.key === preferenceKey || event.key === null)) {
+      syncPreference();
+    }
   });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) syncPreference();
+  });
+  document.addEventListener('click', recordAffiliate);
+  document.addEventListener('auxclick', recordAffiliate);
 
   document.getElementById('analytics-preferences').hidden = false;
-  renderPreference();
-  if (preference === 'granted') startAnalytics();
+  syncPreference();
 })();
 </script>

@@ -24,15 +24,17 @@ if(req.method!=='GET')return new Response(null,{status:405})
 await init(db)
 const params=new URL(req.url).searchParams
 const offset=Math.max(0,parseInt(params.get('offset'),10)||0)
-const term=(params.get('q')||'').trim().slice(0,100).replace(/^#0*/,'')
+const term=(params.get('q')||'').trim().slice(0,100)
+const number=/^#?\d+$/.test(term)?Number(term.replace(/^#/,'')):null
 const demo={numero:1,produto:'Air Fryer Mondial 4 L',descricao:'2–3 pessoas · Foto ilustrativa',centavos:24291,publicado:'2026-12-19T12:00:00Z',video:'https://www.instagram.com/valeoachado.dicas/reel/DhI6eQPyMOy/',imagem:'https://lojawebcontinental.vtexassets.com/arquivos/ids/3043658-160-160?aspect=true&height=160&v=638193281520430000&width=160'}
 const normalize=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 let field="lower(json_extract(item,'$.produto')||' '||json_extract(item,'$.descricao'))"
 for(const c of 'áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ')field="replace("+field+",'"+c+"','"+normalize(c)+"')"
-const search=term?' WHERE instr('+field+',?) OR instr(CAST(numero AS TEXT),?)':''
-const rows=await db.prepare('SELECT item FROM achados'+search+' ORDER BY data DESC,numero DESC LIMIT 21 OFFSET ?').bind(...(term?[normalize(term),term]:[]),offset).all()
+const search=number!==null?' WHERE numero = ?':term?' WHERE instr('+field+',?)':''
+const values=number!==null?[Number.isSafeInteger(number)?number:0]:term?[normalize(term)]:[]
+const rows=await db.prepare('SELECT item FROM achados'+search+' ORDER BY data DESC,numero DESC LIMIT 21 OFFSET ?').bind(...values,offset).all()
 const items=rows.results.map(r=>JSON.parse(r.item))
-if(items.length<=20&&normalize('1 '+demo.produto+' '+demo.descricao).includes(normalize(term))){
+if(items.length<=20&&(number!==null?number===demo.numero:normalize(demo.produto+' '+demo.descricao).includes(normalize(term)))){
 const found=await db.prepare("SELECT numero FROM achados WHERE numero=1 OR item LIKE '%/DhI6eQPyMOy/%' LIMIT 1").all()
 if(!found.results.length)items.push(demo)
 }
