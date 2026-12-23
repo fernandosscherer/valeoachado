@@ -12,7 +12,7 @@ for(const p of catalog){
     !Number.isSafeInteger(p.centavos)||p.centavos<1||!Number.isFinite(Date.parse(p.publicado))||
     !safe(p.video,['instagram.com','youtube.com','youtu.be','tiktok.com'])||
     (p.link&&!safe(p.link,['mercadolivre.com.br','mercadolivre.com','mercadolibre.com','meli.la']))||
-    (p.imagem&&!safe(p.imagem,['mlstatic.com','vtexassets.com'])))
+    (p.imagem&&!safe(p.imagem,['mlstatic.com','vtexassets.com','raw.githubusercontent.com'])))
     throw Error('Verifique o achado '+p.numero)
   ids.add(p.numero)
 }

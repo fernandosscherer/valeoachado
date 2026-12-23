@@ -126,7 +126,27 @@
   "centavos": 9587,
   "publicado": "2026-12-22T15:00:00-03:00",
   "video": "https://youtube.com/shorts/If6KZtbmzE8",
-  "imagem": null,
+  "imagem": "https://raw.githubusercontent.com/fernandosscherer/valeoachado/main/imagens/013-powerbank.svg",
   "link": "https://meli.la/1cv6qaZ"
+ },
+ {
+  "numero": 14,
+  "produto": "Hub USB 3.0 4 portas Anker 5Gbps ultrafino USB-A 60cm",
+  "descricao": "4 portas USB 3.0 · 5Gbps · Cabo 60cm",
+  "centavos": 6300,
+  "publicado": "2026-12-22T19:30:00-03:00",
+  "video": "https://youtube.com/shorts/3AxADLJA_9Q",
+  "imagem": "https://raw.githubusercontent.com/fernandosscherer/valeoachado/main/imagens/014-hub-anker.svg",
+  "link": "https://meli.la/2HfpbVy"
+ },
+ {
+  "numero": 15,
+  "produto": "Controle DualSense Edição Limitada Wolverine Adamantium",
+  "descricao": "Edição limitada · PS5 · Cabo USB-C não incluso",
+  "centavos": 54079,
+  "publicado": "2026-12-23T11:00:00-03:00",
+  "video": "https://youtube.com/shorts/F1j9ooP--8g",
+  "imagem": "https://raw.githubusercontent.com/fernandosscherer/valeoachado/main/imagens/015-dualsense.svg",
+  "link": "https://meli.la/32QSL99"
  }
 ]
